@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<services xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/service-definition-3.xsd">
+
+    <service verb="create" noun="Person">
+
+        <in-parameters>
+            <parameter name="partyId"       type="String" required="true"/>
+            <parameter name="firstName"     type="String" required="true"/>
+            <parameter name="lastName"      type="String" required="true"/>
+            <parameter name="dateOfBirth"   type="Date"   required="false"/>
+            <parameter name="middleName"    type="String" required="false"/>
+            <parameter name="suffix"        type="String" required="false"/>
+            <parameter name="nickname"      type="String" required="false"/>
+            <parameter name="gender"        type="String" required="false"/>
+            <parameter name="maritalStatus" type="String" required="false"/>
+            <parameter name="comments"      type="String" required="false"/>
+        </in-parameters>
+
+        <out-parameters>
+            <parameter name="responseMessage" type="String"/>
+        </out-parameters>
+
+        <actions>
+            <!-- Step 1: Verify Party exists -->
+            <entity-find-one entity-name="party.Party"
+                             value-field="partyRecord">
+                <field-map field-name="partyId"/>
+            </entity-find-one>
+
+            <if condition="partyRecord == null">
+                <return error="true"
+                        message="No Party found for partyId '${partyId}'. Create the Party first."/>
+            </if>
+
+            <!-- Step 2: Check for duplicate Person -->
+            <entity-find-one entity-name="party.Person"
+                             value-field="existingPerson">
+                <field-map field-name="partyId"/>
+            </entity-find-one>
+
+            <if condition="existingPerson != null">
+                <return error="true"
+                        message="A Person already exists for partyId '${partyId}'."/>
+            </if>
+
+            <!-- Step 3: Create the Person -->
+            <service-call name="create#party.Person"
+                          in-map="[partyId:partyId,
+                                   firstName:firstName,
+                                   lastName:lastName,
+                                   dateOfBirth:dateOfBirth]"/>
+
+            <!-- Step 4: Return success message -->
+            <set field="responseMessage"
+                 value="Person ${firstName} ${lastName} created successfully!"/>
+        </actions>
+
+    </service>
+
+</services>

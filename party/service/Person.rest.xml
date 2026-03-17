@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    FILE LOCATION:
+    component://party/service/co/example/party/Person.rest.xml
+
+    This file exposes the Person services as REST API endpoints.
+    The Moqui REST API framework reads these definitions and generates:
+      - HTTP routes  (verb + path)
+      - Swagger/OpenAPI documentation
+      - Request/response mapping
+
+    BASE URL pattern:
+      http://localhost:8080/rest/s1/party/person
+
+    Access this via Swagger UI at:
+      http://localhost:8080/tools/ServiceRestApi?path=party
+-->
+<resource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/rest-api-3.xsd"
+          name="party"
+          description="Party Component REST API – exposes Party and Person operations.">
+
+    <!--
+        RESOURCE: /person
+        All Person-related endpoints are nested under this resource.
+        Full path: /rest/s1/party/person
+    -->
+    <resource name="person"
+              description="Operations on the Person entity. A Person must be linked to an existing Party.">
+
+        <!-- ================================================================
+             ENDPOINT: POST /rest/s1/party/person
+             SERVICE:  co.example.party.PersonServices.create#Person
+             PURPOSE:  Create a new Person record linked to an existing Party.
+             ================================================================ -->
+        <method type="post"
+                description="Create a new Person. The partyId must reference an existing Party record.">
+
+            <!-- Map this HTTP POST to the createPerson service -->
+            <service-call name="co.example.party.PersonServices.create#Person"/>
+
+        </method>
+
+        <!--
+            RESOURCE: /person/{partyId}
+            Parameterised sub-resource for operations on a specific Person.
+            Full path: /rest/s1/party/person/{partyId}
+        -->
+        <resource name="{partyId}"
+                  description="Operations targeting a specific Person identified by partyId.">
+
+            <!-- ============================================================
+                 ENDPOINT: GET /rest/s1/party/person/{partyId}
+                 PURPOSE:  Retrieve details of an existing Person (bonus).
+                 ============================================================ -->
+            <method type="get"
+                    description="Get Person details for the given partyId.">
+                <service-call name="mantle.party.PartyServices.get#PartyDetail"/>
+            </method>
+
+        </resource>
+
+    </resource>
+
+</resource>

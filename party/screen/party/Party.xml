@@ -1,0 +1,11 @@
+<screen xmlns="http://moqui.org/xsd/screen" default-menu-title="Party" require-authentication="false">
+
+    <subscreens default-item="PartyScreen">
+        <subscreens-item name="PartyScreen" location="component://party/screen/party/party/PartyScreen.xml"/>
+    </subscreens>
+
+    <widgets>
+        <subscreens-panel/>
+    </widgets>
+
+</screen>

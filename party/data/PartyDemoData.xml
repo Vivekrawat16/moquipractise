@@ -1,0 +1,28 @@
+<entity-facade-xml>
+
+    <party.Party partyId="P100" partyTypeEnumId="PERSON"/>
+
+    <party.Person partyId="P100"
+                  firstName="Vivek"
+                  lastName="Sharma"
+                  dateOfBirth="1998-01-01"/>
+
+    <party.Party partyId="P200" partyTypeEnumId="PARTY_GROUP"/>
+
+    <party.PartyGroup partyId="P200"
+                      groupName="TrendFuel"
+                      description="Social media company"/>
+
+    <party.ContactMech contactMechId="C100"
+                       contactMechTypeId="EMAIL"
+                       infoString="vivek@email.com"/>
+
+    <party.ContactMech contactMechId="C200"
+                       contactMechTypeId="TELECOM_NUMBER"
+                       infoString="9999999999"/>
+
+    <party.PartyContactMech partyId="P100"
+                            contactMechId="C100"
+                            fromDate="2024-01-01 00:00:00"/>
+
+</entity-facade-xml>
